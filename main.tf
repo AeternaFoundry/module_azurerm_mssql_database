@@ -83,5 +83,15 @@ resource "azurerm_mssql_database" "mssql_databases" {
       storage_endpoint             = threat_detection_policy.value.storage_endpoint
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

@@ -60,6 +60,11 @@ Optional:
         - state (optional)
         - storage_account_access_key (optional)
         - storage_endpoint (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -124,6 +129,12 @@ EOT
       state                        = optional(string)
       storage_account_access_key   = optional(string)
       storage_endpoint             = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
 }
